@@ -373,7 +373,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].num_bedrooms` | integer |  |
 | `results[].num_bathrooms` | integer |  |
 | `results[].price_currency` | string |  |
-| `results[].num_living_room` | object |  |
+| `results[].num_living_room` | null |  |
 | `pagination` | object |  |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
