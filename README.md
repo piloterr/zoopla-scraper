@@ -15,8 +15,8 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Zoopla Property API](#zoopla-property-api) | `/v2/zoopla/property` | 2 | Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data. |
-| [Zoopla Search API](#zoopla-search-api) | `/v2/zoopla/search` | 2 | Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. |
+| [Zoopla Property API](#zoopla-property-api) | `/v2/zoopla/property` | 200 | Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data. |
+| [Zoopla Search API](#zoopla-search-api) | `/v2/zoopla/search` | 200 | Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data.
 
-`GET | POST https://api.piloterr.com/v2/zoopla/property` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/zoopla/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -227,7 +227,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination.
 
-`GET | POST https://api.piloterr.com/v2/zoopla/search` · **2 credits per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/zoopla/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -424,7 +424,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/zoopla/property` **2**, `/v2/zoopla/search` **2**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/zoopla/property` **200**, `/v2/zoopla/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Zoopla API return?
 
