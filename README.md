@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Zoopla Scraper API by Piloterr – scrape Zoopla data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=zoopla-scraper"><img src="images/banner.png" alt="Zoopla Scraper API by Piloterr – scrape Zoopla data as JSON" width="100%"></a>
 </p>
 
 # Zoopla Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=zoopla-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Zoopla Scraper API** lets you extract public data from Zoopla as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Zoopla Property API** — Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data.
-- **Zoopla Search API** — Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination.
+- **Zoopla Property API** — Read a Zoopla listing by URL: price, address, rooms, floor area, EPC rating, photos, key facts, description highlights, map and agent.
+- **Zoopla Search API** — Read a Zoopla search results URL: listings for sale or rent with price, address, rooms, floor area, photo, agent name and pagination.
 
 Use it for property price monitoring, market analytics, investment sourcing or rental yield models.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Zoopla Property API](#zoopla-property-api) | `/v2/zoopla/property` | 200 | Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data. |
-| [Zoopla Search API](#zoopla-search-api) | `/v2/zoopla/search` | 200 | Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination. |
+| [Zoopla Property API](#zoopla-property-api) | `/v2/zoopla/property` | 200 | Read a Zoopla listing by URL |
+| [Zoopla Search API](#zoopla-search-api) | `/v2/zoopla/search` | 200 | Read a Zoopla search results URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for property price monitoring, market analytics, investment sourcing or r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=zoopla-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Zoopla Property API
 
-Extract full property details from a Zoopla listing URL, including price, specs, photo gallery, EPC rating, coordinates, and agent data.
+Read a Zoopla listing by URL: price, address, rooms, floor area, EPC rating, photos, key facts, description highlights, map and agent.
 
 `GET | POST https://api.piloterr.com/v2/zoopla/property` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Extract full property details from a Zoopla listing URL, including price, specs,
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Zoopla property detail URL. |
+| `query` | string | ✅ | Full URL of a Zoopla listing, containing /details/ and the listing number. |
 
 ### Python example
 
@@ -197,35 +197,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | integer |  |
-| `url` | string |  |
-| `agent` | object |  |
+| `id` | integer | Listing number. |
+| `url` | string | URL of the listing. |
+| `agent` | object | name, logo and url of the estate agent branch. |
 | `agent.url` | string |  |
 | `agent.logo` | string |  |
 | `agent.name` | string |  |
-| `price` | object |  |
+| `price` | object | amount (whole pounds) and currency. |
 | `price.amount` | integer |  |
 | `price.currency` | string |  |
-| `title` | string |  |
-| `address` | string |  |
-| `gallery` | string[] |  |
-| `epc_rating` | string |  |
-| `floor_area` | string |  |
-| `coordinates` | object |  |
+| `title` | string | Title of the page. |
+| `address` | string | Address as shown on the listing. |
+| `gallery` | string[] | URLs of the photos of the listing. |
+| `epc_rating` | string | Energy performance label as shown. |
+| `floor_area` | string | Floor area as shown, in square feet. |
+| `coordinates` | object | google_mape_source (static map image URL), latitude and longitude. |
 | `coordinates.latitude` | number |  |
 | `coordinates.longitude` | number |  |
 | `coordinates.google_mape_source` | string |  |
-| `property_info[]` | object[] |  |
+| `property_info[]` | object[] | Key facts as title and value pairs, for example Deposit or Council tax band. |
 | `property_info[].title` | string |  |
 | `property_info[].value` | string |  |
-| `property_tags` | string[] |  |
-| `num_of_bedrooms` | integer |  |
-| `num_of_bathrooms` | integer |  |
-| `num_of_receptions` | integer |  |
+| `property_tags` | string[] | Labels shown at the top of the listing. |
+| `num_of_bedrooms` | integer | Number of bedrooms. |
+| `num_of_bathrooms` | integer | Number of bathrooms. |
+| `num_of_receptions` | integer | Number of reception rooms. |
 
 ## Zoopla Search API
 
-Search Zoopla listings from a search URL and retrieve prices, specs, photos, agency info, and pagination.
+Read a Zoopla search results URL: listings for sale or rent with price, address, rooms, floor area, photo, agent name and pagination.
 
 `GET | POST https://api.piloterr.com/v2/zoopla/search` · **200 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -233,7 +233,7 @@ Search Zoopla listings from a search URL and retrieve prices, specs, photos, age
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Full Zoopla search results URL. |
+| `query` | string | ✅ | Full Zoopla search results URL (for sale, to rent or new homes), with its filters. Set pn in the URL to read another page. A listing URL (/details/) is refused. |
 
 ### Python example
 
@@ -339,7 +339,7 @@ Example response from the API reference, abridged — real values depend on the 
       "address": "Dantzic Street, Manchester M4",
       "square_ft": null,
       "just_added": false,
-      "description": "Reserve a 1 or 2 bedroom apartment between 1-30 June with a £99 reservation fee and unlock better interest rates with a ...",
+      "description": "Reserve a 1 or 2 bedroom apartment between 1 – 30 June with a £99 reservation fee and unlock better interest rates with a ...",
       "num_bedrooms": 2,
       "num_bathrooms": 2,
       "price_currency": "Sterling pound £",
@@ -361,7 +361,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: url, image, price, price_currency, address, square_ft, num_bedrooms (0 for a studio), num_bathrooms, num_living_room, description, just_ad |
 | `results[].url` | string |  |
 | `results[].image` | string |  |
 | `results[].price` | integer |  |
@@ -374,7 +374,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].num_bathrooms` | integer |  |
 | `results[].price_currency` | string |  |
 | `results[].num_living_room` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | current, next, has_next_page, total_pages, total_results and other_pages (an empty list). |
 | `pagination.next` | integer |  |
 | `pagination.current` | integer |  |
 | `pagination.other_pages` | any[] |  |
@@ -409,7 +409,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Zoopla plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Zoopla plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=zoopla-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -425,7 +425,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/zoopla/property` **200**, `/v2/zoopla/search` **200**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/zoopla/property` **200**, `/v2/zoopla/search` **200**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=zoopla-scraper) for plans.
 
 ### What data does the Zoopla API return?
 
@@ -464,20 +464,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=zoopla-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=zoopla-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=zoopla-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=zoopla-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Zoopla is a trademark of its respective owner. This repository is not affiliated with or endorsed by Zoopla. Examples are released under the MIT license.</sub>
